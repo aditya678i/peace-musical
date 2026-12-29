@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Your music in one calm, ad-free app.</strong><br>
-  Version 2.0.17 · Maintained by <strong>Aditya Singh</strong> (<a href="https://github.com/aditya678i">@aditya678i</a>)
+  Version 2.0.17 · Developed by <strong>Aditya Singh</strong> (<a href="https://github.com/aditya678i">@aditya678i</a>)
 </p>
 
 <p align="center">
