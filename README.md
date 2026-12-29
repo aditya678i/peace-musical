@@ -39,6 +39,7 @@
 
 ## License &amp; Credits
 
+
 - **Peace Musical** is maintained by **Aditya Singh** ([@aditya678i](https://github.com/aditya678i)).
-- Forked from [1-wave](https://github.com/xskysharma/1-wave) by **Aakash Sharma**.
+
 - Licensed under **GNU GPLv3** ([LICENSE](LICENSE) · [licences/LICENCES.txt](licences/LICENCES.txt)).
