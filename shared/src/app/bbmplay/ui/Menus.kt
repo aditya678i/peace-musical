@@ -124,12 +124,9 @@ fun Modifier.engraved(shape: Shape): Modifier = composed { val p = paint; backgr
         .border(0.8.dp, Brush.verticalGradient(listOf(Color.White.copy(if (p.dark) 0.55f else 0.95f), base.copy(if (p.dark) 0.12f else 0.16f))), CircleShape).padding(horizontal = (size * 0.82f).dp, vertical = (size * 0.23f).dp)) {
         Text("Premium", style = LocalTextStyle.current.merge(Type.small).copy(fontSize = size.sp, lineHeight = (size * 1.25f).sp, fontWeight = FontWeight.Bold, letterSpacing = 0.2.sp, brush = Brush.horizontalGradient(ink)), maxLines = 1) } }
 
-/** The logo, drawn from its outline at whatever size it has, so that it is sharp on every screen. */
-@Composable fun Logo(size: Dp) { val dark = paint.dark; Spacer(Modifier.size(size).drawWithCache { val k = this.size.width / 682f
-    fun shape(d: String) = androidx.compose.ui.graphics.vector.PathParser().parsePathString(d).toPath().apply { transform(Matrix().apply { scale(k, k) }) }
-    val tile = shape(LogoArt.TILE); val one = shape(LogoArt.ONE); val wave = shape(LogoArt.WAVE); val ink = Brush.linearGradient(*LogoArt.stops.map { it.first to Color(it.second) }.toTypedArray(), start = Offset(LogoArt.X0 * k, LogoArt.Y0 * k), end = Offset(LogoArt.X1 * k, LogoArt.Y1 * k))
-    val rim = Brush.verticalGradient(listOf(Color(0xFF6A6573), Color(0xFF2A2730))); val line = Stroke(maxOf(1f, 5f * k))
-    onDrawBehind { drawPath(tile, Color.Black); if (dark) drawPath(tile, rim, style = line); drawPath(one, ink); drawPath(wave, Color.White) } }) }
+/** The Peace Musical badge rendered cleanly from the bundled icon resource. */
+@Composable fun Logo(size: Dp) { val badge = LocalApp.current.platform.badge()
+    androidx.compose.foundation.Image(bitmap = badge, contentDescription = "Peace Musical logo", modifier = Modifier.size(size), contentScale = ContentScale.Fit, filterQuality = FilterQuality.High) }
 
 /** What one reaches for while listening, on one pane: tiles that light up, and two fat sliders. */
 @Composable private fun Controls(modifier: Modifier, close: () -> Unit) { val app = LocalApp.current; val open = LocalMenu.current; val d by app.library.data.collectAsState(); val s by app.player.state.collectAsState(); val q by app.player.queue.collectAsState(); val p = paint; val form = LocalForm.current; val t = q.current; val tv = form == Form.Tv
